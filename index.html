@@ -106,16 +106,6 @@
           </p>
 
           <div class="hero-cta">
-            <a
-              href="RebeccaBerryCVResume.pdf"
-              class="cv-download-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="fas fa-download" aria-hidden="true"></i>
-              Download CV
-            </a>
-
             <a class="btn ghost" href="#projects">View My Work</a>
           </div>
         </div>
@@ -771,14 +761,6 @@
             localStorage.setItem("cookieConsent", "rejected");
             banner.style.display = "none";
           });
-
-        document.querySelectorAll('a[href$=".pdf"]').forEach((link) => {
-          link.addEventListener("click", () => {
-            if (typeof window.gtag === "function") {
-              window.gtag("event", "download_cv", { link_url: link.href });
-            }
-          });
-        });
 
         const targets = ["projects", "skills"];
         const observer = new IntersectionObserver(
