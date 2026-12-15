@@ -3,21 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rebecca Berry - Web Developer Portfolio</title>
-    <meta
-      name="description"
-      content="Rebecca Berry – Front-End Developer specialising in accessible, responsive websites built with HTML, CSS and JavaScript. View projects, skills and CV."
-    />
-    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
-    <link rel="apple-touch-icon" href="images/logo.svg" />
+    <title>Rebecca Berry | Web Developer Portfolio</title>
+    <meta name="description" content="Rebecca Berry is a front-end developer building accessible, responsive websites. Explore her projects, technical skills and CV." />
+    <link rel="canonical" href="https://rebeccaberry-portfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rebecca Berry" />
+    <meta property="og:title" content="Rebecca Berry | Web Developer Portfolio" />
+    <meta property="og:description" content="Rebecca Berry is a front-end developer building accessible, responsive websites. Explore her projects, technical skills and CV." />
+    <meta property="og:url" content="https://rebeccaberry-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://rebeccaberry-portfolio.vercel.app/images/brand/rb-social-share-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rebecca Berry name and RB monogram on forest green and blush pink." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/brand/rb-favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="images/brand/rb-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="images/brand/rb-apple-touch-icon-180.png" sizes="180x180" />
+    <link rel="stylesheet" href="brand.css" />
     <link rel="stylesheet" href="styles.css" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
 
     <link
       rel="stylesheet"
@@ -30,7 +33,22 @@
 
     <nav class="navbar">
       <div class="nav-container">
-        <a href="#home" class="nav-logo">&lt;RB/&gt;</a>
+        <a href="#home" class="nav-logo" aria-label="Rebecca Berry, homepage">
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset="images/brand/rb-nav-mobile-light.svg"
+              width="492"
+              height="506"
+            />
+            <img
+              src="images/brand/rb-nav-desktop-light.svg"
+              alt=""
+              width="1032"
+              height="250"
+            />
+          </picture>
+        </a>
 
         <button
           class="hamburger"
@@ -76,7 +94,7 @@
     <main id="main-content">
       <section id="home" class="hero">
         <div class="hero-content">
-          <h1 class="gradient-text">
+          <h1>
             Modern websites. Clean code. Thoughtful design.
           </h1>
 
