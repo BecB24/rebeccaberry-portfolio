@@ -258,10 +258,11 @@
 
       <section id="projects" class="projects">
         <div class="projects-header">
-          <h2>Projects</h2>
+          <h2 id="projectsTitle">Projects</h2>
 
           <div
             class="project-carousel-controls"
+            role="group"
             aria-label="Project carousel controls"
           >
             <button
@@ -269,17 +270,17 @@
               type="button"
               data-carousel-direction="prev"
               aria-controls="projectsTrack"
-              aria-label="Show previous project"
+              aria-label="Previous projects"
+              aria-disabled="true"
             >
               ←
             </button>
-            <span class="project-counter" aria-live="polite">01 / 04</span>
             <button
               class="project-carousel-btn"
               type="button"
               data-carousel-direction="next"
               aria-controls="projectsTrack"
-              aria-label="Show next project"
+              aria-label="Next projects"
             >
               →
             </button>
@@ -290,16 +291,58 @@
           class="projects-carousel"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Featured projects"
+          aria-labelledby="projectsTitle"
         >
           <div
             class="projects-grid"
             id="projectsTrack"
             tabindex="0"
             role="list"
-            aria-label="Projects. Use left and right arrow keys to browse."
+            aria-label="Project cards. Use the left and right arrow keys to scroll."
           >
-            <div class="project-card" role="listitem" aria-current="true">
+            <div class="project-card project-card-featured" role="listitem">
+              <div class="project-image">
+                <img
+                  src="images/brand/rb-primary-blush-on-forest.svg"
+                  alt="Rebecca Berry’s blush RB monogram and wordmark on forest green"
+                  loading="lazy"
+                  width="1024"
+                  height="776"
+                />
+              </div>
+              <div class="project-info">
+                <h3>Brand Identity &amp; Design System</h3>
+                <p>
+                  I led and approved the design of my RB mark, brand kit
+                  and web components. Codex helped build the tokens, guides
+                  and templates for web and print.
+                </p>
+                <ul class="project-tags" aria-label="Project categories and technologies">
+                  <li class="project-category">Brand identity</li>
+                  <li>Design tokens</li>
+                  <li>HTML, CSS &amp; JS</li>
+                </ul>
+                <div class="project-actions">
+                  <a
+                    href="https://rebecca-berry-brand-showcase.vercel.app/"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Explore Interactive Design System</a>
+                  <button
+                    class="project-link"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="brandCaseStudy"
+                    data-project-dialog
+                  >Case study</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" role="listitem"
+              data-full-description="A private event photo-sharing platform that allows guests to upload and view photographs from special occasions. The project was created to provide a simple alternative to social media by giving event attendees one central location to share memories. Features include image galleries, secure uploads, and responsive layouts for both mobile and desktop users. Technologies: HTML, CSS, JavaScript, Vercel"
+            >
               <div class="project-image">
                 <img
                   src="images/30thBirthday.jpg"
@@ -310,14 +353,17 @@
               <div class="project-info">
                 <h3>Rebecca's 30th Birthday</h3>
                 <p>
-                  A private event photo-sharing platform that allows guests to
-                  upload and view photographs from special occasions. The
-                  project was created to provide a simple alternative to social
-                  media by giving event attendees one central location to share
-                  memories. Features include image galleries, secure uploads,
-                  and responsive layouts for both mobile and desktop users.
-                  Technologies: HTML, CSS, JavaScript, Vercel
+                  Guests can add and view photos from a private event in one
+                  place. I built a shared gallery that works on phones and
+                  desktop screens.
                 </p>
+                <ul class="project-tags" aria-label="Project categories and technologies">
+                  <li class="project-category">Photo sharing</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>Vercel</li>
+                </ul>
                 <a
                   href="https://party-photo-share.vercel.app/"
                   class="project-link"
@@ -329,7 +375,9 @@
               </div>
             </div>
 
-            <div class="project-card" role="listitem">
+            <div class="project-card" role="listitem"
+              data-full-description="An educational web application designed to help young learners develop counting skills through engaging animal-themed activities. The project combines colourful visuals, accessibility considerations, and interactive learning elements to create an enjoyable learning experience. Technologies: HTML, CSS, JavaScript"
+            >
               <div class="project-image">
                 <img
                   src="images/counting-with-animals.jpg"
@@ -340,13 +388,16 @@
               <div class="project-info">
                 <h3>Counting with Animals</h3>
                 <p>
-                  An educational web application designed to help young learners
-                  develop counting skills through engaging animal-themed
-                  activities. The project combines colourful visuals,
-                  accessibility considerations, and interactive learning
-                  elements to create an enjoyable learning experience.
-                  Technologies: HTML, CSS, JavaScript
+                  A web app that helps young learners count with short animal
+                  games. Bright visuals and simple exercises help children
+                  practise counting at their own pace.
                 </p>
+                <ul class="project-tags" aria-label="Project categories and technologies">
+                  <li class="project-category">Educational app</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
                 <a
                   href="http://countinganimals-rb-03-12-24.s3-website.eu-north-1.amazonaws.com/"
                   class="project-link"
@@ -358,7 +409,9 @@
               </div>
             </div>
 
-            <div class="project-card" role="listitem">
+            <div class="project-card" role="listitem"
+              data-full-description="A professional photography portfolio website designed to showcase photography work through elegant galleries, service information, and contact features. The project focuses on visual storytelling, responsive design, and performance optimisation to ensure images are displayed beautifully across all devices. Technologies: HTML, CSS, JavaScript, WordPress"
+            >
               <div class="project-image">
                 <img
                   src="images/jo-smith.jpg"
@@ -369,13 +422,18 @@
               <div class="project-info">
                 <h3>Jo Smith Photography</h3>
                 <p>
-                  A professional photography portfolio website designed to
-                  showcase photography work through elegant galleries, service
-                  information, and contact features. The project focuses on
-                  visual storytelling, responsive design, and performance
-                  optimisation to ensure images are displayed beautifully across
-                  all devices. Technologies: HTML, CSS, JavaScript, WordPress
+                  A portfolio for Jo Smith’s photography, with galleries,
+                  service details and contact information. The responsive
+                  layout keeps the focus on her images across different
+                  screen sizes.
                 </p>
+                <ul class="project-tags" aria-label="Project categories and technologies">
+                  <li class="project-category">Photography portfolio</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>WordPress</li>
+                </ul>
                 <a
                   href="https://jo-smith-photography--self.vercel.app/"
                   class="project-link"
@@ -387,7 +445,9 @@
               </div>
             </div>
 
-            <div class="project-card is-in-development" role="listitem">
+            <div class="project-card is-in-development" role="listitem"
+              data-full-description="A private pregnancy and baby-sharing platform for sharing milestones, countdowns, photo memories and fun baby games through invite-only access."
+            >
               <div class="project-image babygram-image">
                 <img
                   src="images/babygram-preview.png"
@@ -403,16 +463,21 @@
               <div class="project-info">
                 <h3>Babygram</h3>
                 <p>
-                  A private pregnancy and baby-sharing platform for sharing
-                  milestones, countdowns, photo memories and fun baby games
-                  through invite-only access.
+                  An invite-only space to share pregnancy and baby news with
+                  loved ones. It brings milestones, countdowns, photos and
+                  games together in one private place for families.
                 </p>
+                <ul class="project-tags" aria-label="Project categories">
+                  <li class="project-category">Private sharing</li>
+                  <li>Milestones</li>
+                </ul>
 
                 <button
                   class="project-link babygram-open"
                   type="button"
                   aria-haspopup="dialog"
                   aria-controls="babygramModal"
+                  data-project-dialog
                 >
                   In Development →
                 </button>
@@ -421,7 +486,63 @@
           </div>
         </div>
       </section>
-      <!-- Babygram Modal -->
+      <dialog id="brandCaseStudy" class="modal" aria-labelledby="brandCaseStudyTitle">
+        <article class="modal-content case-study">
+          <button class="close-btn" type="button" aria-label="Close case study" autofocus>
+            &times;
+          </button>
+          <h2 id="brandCaseStudyTitle">Rebecca Berry — Brand Identity &amp; Digital Design System</h2>
+          <p>
+            I wanted a personal identity that could work at the scale of a
+            browser tab, a portfolio and a professional document. I provided
+            the visual reference, defined the requirements and approved the
+            identity and its applications.
+          </p>
+
+          <h3>Visual identity and monogram</h3>
+          <p>
+            I identified the open gap above the B and the continuous join at the
+            base as features to preserve. Codex traced the R and B as separate
+            editable paths. I reviewed the overlay and detailed crops before
+            approving the monogram. The logo suite includes an optical favicon
+            that gives the finest strokes more presence at small sizes.
+          </p>
+
+          <h3>Colour, typography and tokens</h3>
+          <p>
+            Forest Green and Blush Pink came from my reference. I approved the
+            supporting palette and the use of Bodoni Moda for display type and
+            DM Sans for body text and interfaces. The system pairs the palette with
+            semantic tokens for text, surfaces, borders and focus, shared across
+            CSS custom properties and structured JSON.
+          </p>
+
+          <h3>Interactive guidelines and components</h3>
+          <p>
+            The interactive guidelines document reusable HTML and CSS components,
+            including navigation, project cards, galleries and forms. The system
+            uses fluid type, responsive layouts, readable contrast, visible
+            keyboard focus and reduced-motion support.
+          </p>
+
+          <h3>Professional applications and AI assistance</h3>
+          <p>
+            I directed the work and approved the logo, colour, typography and
+            digital and professional applications. Codex assisted with vector
+            construction, colour sampling, implementation, documentation and
+            quality checks. The identity extends to sharing artwork, stationery,
+            CV and presentation templates.
+          </p>
+
+          <a
+            href="https://rebecca-berry-brand-showcase.vercel.app/"
+            class="btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Explore Interactive Design System</a>
+        </article>
+      </dialog>
+
 
       <dialog id="babygramModal" class="image-modal" aria-label="Babygram preview">
         <button
@@ -688,108 +809,67 @@
           if (el) observer.observe(el);
         });
 
-        const projectsTrack = document.querySelector(".projects-grid");
-        const projectCards = [...document.querySelectorAll(".project-card")];
-        const projectCounter = document.querySelector(".project-counter");
-        const projectButtons = document.querySelectorAll(
-          ".project-carousel-btn",
-        );
-        let activeProjectIndex = 0;
+        const projectsTrack = document.getElementById("projectsTrack");
+        const projectCards = [...projectsTrack.querySelectorAll(".project-card")];
+        const previousProject = document.querySelector('[data-carousel-direction="prev"]');
+        const nextProject = document.querySelector('[data-carousel-direction="next"]');
+        const scrollTolerance = 2;
 
-        function formatProjectNumber(number) {
-          return String(number).padStart(2, "0");
+        function projectScrollEnd() {
+          return projectsTrack.scrollWidth - projectsTrack.clientWidth;
         }
 
-        function updateProjectCarousel(index = activeProjectIndex) {
-          activeProjectIndex = Math.max(
-            0,
-            Math.min(index, projectCards.length - 1),
-          );
+        function updateProjectArrows() {
+          const current = projectsTrack.scrollLeft;
+          previousProject.setAttribute("aria-disabled", String(current <= scrollTolerance));
+          nextProject.setAttribute("aria-disabled", String(current >= projectScrollEnd() - scrollTolerance));
+        }
 
-          if (projectCounter) {
-            projectCounter.textContent = `${formatProjectNumber(
-              activeProjectIndex + 1,
-            )} / ${formatProjectNumber(projectCards.length)}`;
+        function moveProjectTrack(direction) {
+          const current = projectsTrack.scrollLeft;
+          const firstCard = projectCards[0].getBoundingClientRect().left;
+          const stops = projectCards.map(
+            (card) => card.getBoundingClientRect().left - firstCard,
+          );
+          const target = direction > 0
+            ? stops.find((stop) => stop > current + scrollTolerance) ?? projectScrollEnd()
+            : stops.findLast((stop) => stop < current - scrollTolerance) ?? 0;
+
+          projectsTrack.scrollTo({ left: Math.min(target, projectScrollEnd()) });
+        }
+
+        previousProject.addEventListener("click", () => {
+          if (previousProject.getAttribute("aria-disabled") === "false") moveProjectTrack(-1);
+        });
+        nextProject.addEventListener("click", () => {
+          if (nextProject.getAttribute("aria-disabled") === "false") moveProjectTrack(1);
+        });
+
+        projectsTrack.addEventListener("keydown", (event) => {
+          if (event.target !== projectsTrack || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
           }
 
-          projectCards.forEach((card, cardIndex) => {
-            if (cardIndex === activeProjectIndex) {
-              card.setAttribute("aria-current", "true");
-            } else {
-              card.removeAttribute("aria-current");
-            }
-          });
+          switch (event.key) {
+            case "ArrowRight":
+            case "ArrowLeft":
+              moveProjectTrack(event.key === "ArrowRight" ? 1 : -1);
+              break;
+            case "Home":
+              projectsTrack.scrollTo({ left: 0 });
+              break;
+            case "End":
+              projectsTrack.scrollTo({ left: projectScrollEnd() });
+              break;
+            default:
+              return;
+          }
+          event.preventDefault();
+        });
 
-          projectButtons.forEach((button) => {
-            const direction = button.dataset.carouselDirection;
-            button.disabled =
-              (direction === "prev" && activeProjectIndex === 0) ||
-              (direction === "next" &&
-                activeProjectIndex === projectCards.length - 1);
-          });
-        }
-
-        if (projectsTrack && projectCards.length) {
-          const scrollToProject = (index) => {
-            const nextIndex = Math.max(
-              0,
-              Math.min(index, projectCards.length - 1),
-            );
-            projectCards[nextIndex].scrollIntoView({
-              block: "nearest",
-              inline: "start",
-            });
-            updateProjectCarousel(nextIndex);
-          };
-
-          projectButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-              const direction = button.dataset.carouselDirection;
-              scrollToProject(
-                activeProjectIndex + (direction === "next" ? 1 : -1),
-              );
-            });
-          });
-
-          projectsTrack.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowRight") {
-              e.preventDefault();
-              scrollToProject(activeProjectIndex + 1);
-            } else if (e.key === "ArrowLeft") {
-              e.preventDefault();
-              scrollToProject(activeProjectIndex - 1);
-            } else if (e.key === "Home") {
-              e.preventDefault();
-              scrollToProject(0);
-            } else if (e.key === "End") {
-              e.preventDefault();
-              scrollToProject(projectCards.length - 1);
-            }
-          });
-
-          const projectObserver = new IntersectionObserver(
-            (entries) => {
-              const visibleProject = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort(
-                  (a, b) => b.intersectionRatio - a.intersectionRatio,
-                )[0];
-
-              if (visibleProject) {
-                updateProjectCarousel(
-                  projectCards.indexOf(visibleProject.target),
-                );
-              }
-            },
-            {
-              root: projectsTrack,
-              threshold: [0.45, 0.6, 0.75],
-            },
-          );
-
-          projectCards.forEach((card) => projectObserver.observe(card));
-          updateProjectCarousel(0);
-        }
+        projectsTrack.addEventListener("scroll", updateProjectArrows, { passive: true });
+        new ResizeObserver(updateProjectArrows).observe(projectsTrack);
+        updateProjectArrows();
 
         const lastUpdated = new Date(document.lastModified);
         document.getElementById("lastUpdated").textContent =
@@ -799,14 +879,14 @@
           });
       });
 
-      const babygramBtn = document.querySelector(".babygram-open");
-      const babygramModal = document.getElementById("babygramModal");
+      document.querySelectorAll("[data-project-dialog]").forEach((trigger) => {
+        const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
 
-      babygramBtn.addEventListener("click", () => babygramModal.showModal());
-      babygramModal.querySelector(".close-modal")
-        .addEventListener("click", () => babygramModal.close());
-      babygramModal.addEventListener("click", (event) => {
-        if (event.target === babygramModal) babygramModal.close();
+        trigger.addEventListener("click", () => dialog.showModal());
+        dialog.querySelector("[autofocus]").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
       });
     </script>
   </body>
