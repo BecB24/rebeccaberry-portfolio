@@ -1,0 +1,11 @@
+name: rebecca-berry-portfolio
+
+services:
+  portfolio:
+    build:
+      context: ./docker
+    container_name: rebecca-berry-portfolio
+    ports:
+      - "127.0.0.1:8085:80"
+    volumes:
+      - .:/srv/portfolio:ro
