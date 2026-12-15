@@ -31,7 +31,7 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
       <div class="nav-container">
         <a href="index.html" class="nav-logo" aria-label="Rebecca Berry, homepage">
           <picture>
@@ -52,7 +52,10 @@
 
         <button
           class="hamburger"
-          aria-label="Open navigation menu"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
           onclick="toggleMenu()"
         >
           <span></span>
@@ -62,7 +65,7 @@
 
         <div class="nav-links" id="navLinks">
           <a href="index.html" onclick="closeMenuOnMobile()">Home</a>
-          <a href="about.html" class="active" onclick="closeMenuOnMobile()"
+          <a href="about.html" aria-current="page" onclick="closeMenuOnMobile()"
             >About</a
           >
           <a href="index.html#projects" onclick="closeMenuOnMobile()"
@@ -95,7 +98,7 @@
       </div>
     </nav>
 
-    <main id="main-content" class="page">
+    <main id="main-content" tabindex="-1" class="page">
       <header class="page-hero">
         <div class="page-hero-inner">
           <h1>
@@ -170,7 +173,14 @@
 
     <footer>
       <div class="footer-content">
-        <p>Let's work together!</p>
+        <img
+          class="footer-logo"
+          src="images/brand/rb-footer-dark.svg"
+          alt=""
+          width="1032"
+          height="250"
+        />
+        <p class="footer-heading">Let's work together!</p>
 
         <div class="footer-buttons">
           <button
@@ -211,22 +221,19 @@
       </div>
     </footer>
 
-    <div id="contactModal" class="modal" aria-hidden="true">
-      <div
-        class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Contact modal"
-      >
-        <span
+    <dialog id="contactModal" class="modal" aria-labelledby="contactTitle">
+      <div class="modal-content">
+        <button
           class="close-btn"
+          type="button"
           onclick="closeContactModal()"
-          role="button"
           aria-label="Close contact modal"
-          >&times;</span
+          autofocus
         >
+          &times;
+        </button>
 
-        <h2>Get in Touch</h2>
+        <h2 id="contactTitle">Get in Touch</h2>
 
         <div class="contact-info">
           <div class="contact-item">
@@ -247,7 +254,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div id="cookie-banner" class="cookie-banner" aria-label="Cookie consent">
       <div class="cookie-content">
@@ -283,22 +290,19 @@
       }
 
       function openContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "flex";
-        modal.setAttribute("aria-hidden", "false");
+        document.getElementById("contactModal").showModal();
       }
 
       function closeContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "none";
-        modal.setAttribute("aria-hidden", "true");
+        document.getElementById("contactModal").close();
       }
 
       function toggleMenu() {
         const navLinks = document.getElementById("navLinks");
         const hamburger = document.querySelector(".hamburger");
-        navLinks.classList.toggle("active");
-        hamburger.classList.toggle("active");
+        const isOpen = navLinks.classList.toggle("active");
+        hamburger.classList.toggle("active", isOpen);
+        hamburger.setAttribute("aria-expanded", String(isOpen));
       }
 
       function closeMenuOnMobile() {
@@ -307,6 +311,7 @@
         if (window.innerWidth <= 768) {
           navLinks.classList.remove("active");
           hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
         }
       }
 
@@ -334,10 +339,18 @@
           applyTheme(newTheme);
         });
 
-        window.onclick = function (event) {
-          const modal = document.getElementById("contactModal");
-          if (event.target === modal) closeContactModal();
-        };
+        const contactModal = document.getElementById("contactModal");
+        contactModal.addEventListener("click", (event) => {
+          if (event.target === contactModal) closeContactModal();
+        });
+
+        const hamburger = document.querySelector(".hamburger");
+        document.querySelector(".navbar").addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true") {
+            closeMenuOnMobile();
+            hamburger.focus();
+          }
+        });
 
         const banner = document.getElementById("cookie-banner");
         const consent = localStorage.getItem("cookieConsent");

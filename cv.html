@@ -31,7 +31,7 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
       <div class="nav-container">
         <a href="index.html" class="nav-logo" aria-label="Rebecca Berry, homepage">
           <picture>
@@ -52,7 +52,10 @@
 
         <button
           class="hamburger"
-          aria-label="Open navigation menu"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
           onclick="toggleMenu()"
         >
           <span></span>
@@ -69,7 +72,7 @@
           <a href="index.html#skills" onclick="closeMenuOnMobile()"
             >Skills &amp; Education</a
           >
-          <a href="cv.html" class="active" onclick="closeMenuOnMobile()">CV</a>
+          <a href="cv.html" aria-current="page" onclick="closeMenuOnMobile()">CV</a>
         </div>
 
         <button
@@ -93,7 +96,7 @@
       </div>
     </nav>
 
-    <main id="main-content" class="page">
+    <main id="main-content" tabindex="-1" class="page">
       <header class="page-hero">
         <div class="page-hero-inner">
           <h1>Front-End Developer</h1>
@@ -102,7 +105,7 @@
             downloadable CV.
           </p>
 
-          <div class="hero-cta" style="margin-top: 1.25rem">
+          <div class="hero-cta">
             <a
               href="RebeccaBerryCVResume.pdf"
               class="cv-download-btn"
@@ -152,47 +155,89 @@
         <h2 class="section-title">Key Skills</h2>
 
         <div class="skill-bar">
-          <span class="skill-title">HTML &amp; CSS</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 90%"></div>
+          <span class="skill-title" id="skill-html-css">HTML &amp; CSS</span>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-html-css"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="90"
+          >
+            <div class="bar-fill" style="--skill-level: 90%"></div>
           </div>
         </div>
 
         <div class="skill-bar">
-          <span class="skill-title">JavaScript</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 80%"></div>
+          <span class="skill-title" id="skill-javascript">JavaScript</span>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-javascript"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="80"
+          >
+            <div class="bar-fill" style="--skill-level: 80%"></div>
           </div>
         </div>
 
         <div class="skill-bar">
-          <span class="skill-title">Figma</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 85%"></div>
+          <span class="skill-title" id="skill-figma">Figma</span>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-figma"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="85"
+          >
+            <div class="bar-fill" style="--skill-level: 85%"></div>
           </div>
         </div>
 
         <div class="skill-bar">
-          <span class="skill-title">UI/UX</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 75%"></div>
+          <span class="skill-title" id="skill-ui-ux">UI/UX</span>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-ui-ux"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="75"
+          >
+            <div class="bar-fill" style="--skill-level: 75%"></div>
           </div>
         </div>
 
         <div class="skill-bar">
-          <span class="skill-title">C# &amp; .NET</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 25%"></div>
+          <span class="skill-title" id="skill-csharp">C# &amp; .NET</span>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-csharp"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="25"
+          >
+            <div class="bar-fill" style="--skill-level: 25%"></div>
           </div>
         </div>
 
         <div class="skill-bar">
-          <span class="skill-title"
+          <span class="skill-title" id="skill-devops"
             >DevOps
             <span class="skill-note">(AWS, CodePipeline, GitHub)</span></span
           >
-          <div class="bar-bg">
-            <div class="bar-fill" style="width: 50%"></div>
+          <div
+            class="bar-bg"
+            role="meter"
+            aria-labelledby="skill-devops"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <div class="bar-fill" style="--skill-level: 50%"></div>
           </div>
         </div>
       </section>
@@ -227,7 +272,14 @@
 
     <footer>
       <div class="footer-content">
-        <p>Let's work together!</p>
+        <img
+          class="footer-logo"
+          src="images/brand/rb-footer-dark.svg"
+          alt=""
+          width="1032"
+          height="250"
+        />
+        <p class="footer-heading">Let's work together!</p>
 
         <div class="footer-buttons">
           <button
@@ -268,22 +320,19 @@
       </div>
     </footer>
 
-    <div id="contactModal" class="modal" aria-hidden="true">
-      <div
-        class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Contact modal"
-      >
-        <span
+    <dialog id="contactModal" class="modal" aria-labelledby="contactTitle">
+      <div class="modal-content">
+        <button
           class="close-btn"
+          type="button"
           onclick="closeContactModal()"
-          role="button"
           aria-label="Close contact modal"
-          >&times;</span
+          autofocus
         >
+          &times;
+        </button>
 
-        <h2>Get in Touch</h2>
+        <h2 id="contactTitle">Get in Touch</h2>
 
         <div class="contact-info">
           <div class="contact-item">
@@ -304,7 +353,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div id="cookie-banner" class="cookie-banner" aria-label="Cookie consent">
       <div class="cookie-content">
@@ -340,22 +389,19 @@
       }
 
       function openContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "flex";
-        modal.setAttribute("aria-hidden", "false");
+        document.getElementById("contactModal").showModal();
       }
 
       function closeContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "none";
-        modal.setAttribute("aria-hidden", "true");
+        document.getElementById("contactModal").close();
       }
 
       function toggleMenu() {
         const navLinks = document.getElementById("navLinks");
         const hamburger = document.querySelector(".hamburger");
-        navLinks.classList.toggle("active");
-        hamburger.classList.toggle("active");
+        const isOpen = navLinks.classList.toggle("active");
+        hamburger.classList.toggle("active", isOpen);
+        hamburger.setAttribute("aria-expanded", String(isOpen));
       }
 
       function closeMenuOnMobile() {
@@ -364,6 +410,7 @@
         if (window.innerWidth <= 768) {
           navLinks.classList.remove("active");
           hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
         }
       }
 
@@ -391,10 +438,18 @@
           applyTheme(newTheme);
         });
 
-        window.onclick = function (event) {
-          const modal = document.getElementById("contactModal");
-          if (event.target === modal) closeContactModal();
-        };
+        const contactModal = document.getElementById("contactModal");
+        contactModal.addEventListener("click", (event) => {
+          if (event.target === contactModal) closeContactModal();
+        });
+
+        const hamburger = document.querySelector(".hamburger");
+        document.querySelector(".navbar").addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true") {
+            closeMenuOnMobile();
+            hamburger.focus();
+          }
+        });
 
         function animateOnScroll() {
           document.querySelectorAll(".timeline-item").forEach((item) => {

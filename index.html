@@ -31,7 +31,7 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
       <div class="nav-container">
         <a href="#home" class="nav-logo" aria-label="Rebecca Berry, homepage">
           <picture>
@@ -52,7 +52,10 @@
 
         <button
           class="hamburger"
-          aria-label="Open navigation menu"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
           onclick="toggleMenu()"
         >
           <span></span>
@@ -61,7 +64,7 @@
         </button>
 
         <div class="nav-links" id="navLinks">
-          <a href="#home" onclick="closeMenuOnMobile()">Home</a>
+          <a href="#home" aria-current="page" onclick="closeMenuOnMobile()">Home</a>
           <a href="about.html" onclick="closeMenuOnMobile()">About</a>
           <a href="#projects" onclick="closeMenuOnMobile()">Projects</a>
           <a href="#skills" onclick="closeMenuOnMobile()"
@@ -91,11 +94,11 @@
       </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <section id="home" class="hero">
         <div class="hero-content">
           <h1>
-            Modern websites. Clean code. Thoughtful design.
+            Modern websites. <span>Clean code.</span> Thoughtful design.
           </h1>
 
           <p class="hero-lead">
@@ -132,12 +135,14 @@
             <h3>Technical Skills</h3>
 
             <div class="skills-grid">
-              <div
-                class="skill-card"
-                role="button"
-                tabindex="0"
-                aria-label="Frontend Development skill card"
-              >
+              <div class="skill-card">
+                <button
+                  type="button"
+                  class="skill-toggle"
+                  aria-label="Frontend Development skill card"
+                  aria-expanded="false"
+                  aria-controls="frontend-skills"
+                ></button>
                 <div class="card-inner">
                   <div class="card-front">
                     <span class="card-info" aria-label="Click to see more">
@@ -147,7 +152,7 @@
                     <h4>Frontend Development</h4>
                   </div>
 
-                  <div class="card-back">
+                  <div class="card-back" id="frontend-skills" aria-hidden="true">
                     <ul>
                       <li>HTML5 &amp; CSS3</li>
                       <li>JavaScript (ES6+)</li>
@@ -158,12 +163,14 @@
                 </div>
               </div>
 
-              <div
-                class="skill-card"
-                role="button"
-                tabindex="0"
-                aria-label="Design Tools skill card"
-              >
+              <div class="skill-card">
+                <button
+                  type="button"
+                  class="skill-toggle"
+                  aria-label="Design Tools skill card"
+                  aria-expanded="false"
+                  aria-controls="design-skills"
+                ></button>
                 <div class="card-inner">
                   <div class="card-front">
                     <span class="card-info" aria-label="Click to see more">
@@ -173,7 +180,7 @@
                     <h4>Design Tools</h4>
                   </div>
 
-                  <div class="card-back">
+                  <div class="card-back" id="design-skills" aria-hidden="true">
                     <ul>
                       <li>Figma</li>
                       <li>Adobe XD</li>
@@ -184,12 +191,14 @@
                 </div>
               </div>
 
-              <div
-                class="skill-card"
-                role="button"
-                tabindex="0"
-                aria-label="Other Skills skill card"
-              >
+              <div class="skill-card">
+                <button
+                  type="button"
+                  class="skill-toggle"
+                  aria-label="Other Skills skill card"
+                  aria-expanded="false"
+                  aria-controls="other-skills"
+                ></button>
                 <div class="card-inner">
                   <div class="card-front">
                     <span class="card-info" aria-label="Click to see more">
@@ -199,7 +208,7 @@
                     <h4>Other Skills</h4>
                   </div>
 
-                  <div class="card-back">
+                  <div class="card-back" id="other-skills" aria-hidden="true">
                     <ul>
                       <li>Git &amp; Version Control</li>
                       <li>Web Accessibility</li>
@@ -414,18 +423,12 @@
       </section>
       <!-- Babygram Modal -->
 
-      <div
-        id="babygramModal"
-        class="image-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
-        aria-label="Babygram preview"
-      >
+      <dialog id="babygramModal" class="image-modal" aria-label="Babygram preview">
         <button
           class="close-modal"
           type="button"
           aria-label="Close Babygram preview"
+          autofocus
         >
           &times;
         </button>
@@ -435,12 +438,19 @@
           src="images/babygram-full-preview.png"
           alt="Babygram full preview"
         />
-      </div>
+      </dialog>
     </main>
 
     <footer>
       <div class="footer-content">
-        <p>Let's work together!</p>
+        <img
+          class="footer-logo"
+          src="images/brand/rb-footer-dark.svg"
+          alt=""
+          width="1032"
+          height="250"
+        />
+        <p class="footer-heading">Let's work together!</p>
 
         <div class="footer-buttons">
           <button
@@ -481,22 +491,19 @@
       </div>
     </footer>
 
-    <div id="contactModal" class="modal" aria-hidden="true">
-      <div
-        class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Contact modal"
-      >
-        <span
+    <dialog id="contactModal" class="modal" aria-labelledby="contactTitle">
+      <div class="modal-content">
+        <button
           class="close-btn"
+          type="button"
           onclick="closeContactModal()"
-          role="button"
           aria-label="Close contact modal"
-          >&times;</span
+          autofocus
         >
+          &times;
+        </button>
 
-        <h2>Get in Touch</h2>
+        <h2 id="contactTitle">Get in Touch</h2>
 
         <div class="contact-info">
           <div class="contact-item">
@@ -517,7 +524,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div id="cookie-banner" class="cookie-banner" aria-label="Cookie consent">
       <div class="cookie-content">
@@ -553,22 +560,19 @@
       }
 
       function openContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "flex";
-        modal.setAttribute("aria-hidden", "false");
+        document.getElementById("contactModal").showModal();
       }
 
       function closeContactModal() {
-        const modal = document.getElementById("contactModal");
-        modal.style.display = "none";
-        modal.setAttribute("aria-hidden", "true");
+        document.getElementById("contactModal").close();
       }
 
       function toggleMenu() {
         const navLinks = document.getElementById("navLinks");
         const hamburger = document.querySelector(".hamburger");
-        navLinks.classList.toggle("active");
-        hamburger.classList.toggle("active");
+        const isOpen = navLinks.classList.toggle("active");
+        hamburger.classList.toggle("active", isOpen);
+        hamburger.setAttribute("aria-expanded", String(isOpen));
       }
 
       function closeMenuOnMobile() {
@@ -577,6 +581,7 @@
         if (window.innerWidth <= 768) {
           navLinks.classList.remove("active");
           hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
         }
       }
 
@@ -604,21 +609,26 @@
           applyTheme(newTheme);
         });
 
-        window.onclick = function (event) {
-          const modal = document.getElementById("contactModal");
-          if (event.target === modal) closeContactModal();
-        };
+        const contactModal = document.getElementById("contactModal");
+        contactModal.addEventListener("click", (event) => {
+          if (event.target === contactModal) closeContactModal();
+        });
+
+        const hamburger = document.querySelector(".hamburger");
+        document.querySelector(".navbar").addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true") {
+            closeMenuOnMobile();
+            hamburger.focus();
+          }
+        });
 
         document.querySelectorAll(".skill-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            card.classList.toggle("flipped");
-          });
-
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              card.classList.toggle("flipped");
-            }
+          const toggle = card.querySelector(".skill-toggle");
+          const details = card.querySelector(".card-back");
+          toggle.addEventListener("click", () => {
+            const isOpen = card.classList.toggle("flipped");
+            toggle.setAttribute("aria-expanded", String(isOpen));
+            details.setAttribute("aria-hidden", String(!isOpen));
           });
         });
 
@@ -726,7 +736,6 @@
               Math.min(index, projectCards.length - 1),
             );
             projectCards[nextIndex].scrollIntoView({
-              behavior: "smooth",
               block: "nearest",
               inline: "start",
             });
@@ -792,38 +801,12 @@
 
       const babygramBtn = document.querySelector(".babygram-open");
       const babygramModal = document.getElementById("babygramModal");
-      const closeModal = document.querySelector(".close-modal");
 
-      function openBabygramModal() {
-        babygramModal.classList.add("active");
-        babygramModal.setAttribute("aria-hidden", "false");
-        closeModal.focus();
-      }
-
-      function closeBabygramModal() {
-        babygramModal.classList.remove("active");
-        babygramModal.setAttribute("aria-hidden", "true");
-        babygramBtn.focus();
-      }
-
-      babygramBtn.addEventListener("click", () => {
-        openBabygramModal();
-      });
-
-      closeModal.addEventListener("click", () => {
-        closeBabygramModal();
-      });
-
-      babygramModal.addEventListener("click", (e) => {
-        if (e.target === babygramModal) {
-          closeBabygramModal();
-        }
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && babygramModal.classList.contains("active")) {
-          closeBabygramModal();
-        }
+      babygramBtn.addEventListener("click", () => babygramModal.showModal());
+      babygramModal.querySelector(".close-modal")
+        .addEventListener("click", () => babygramModal.close());
+      babygramModal.addEventListener("click", (event) => {
+        if (event.target === babygramModal) babygramModal.close();
       });
     </script>
   </body>
