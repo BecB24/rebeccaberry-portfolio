@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rebecca Berry | Web Developer Portfolio</title>
-    <meta name="description" content="Rebecca Berry is a front-end developer building accessible, responsive websites. Explore her projects, technical skills and CV." />
+    <title>Rebecca Berry | Web Designer &amp; Developer</title>
+    <meta name="description" content="Rebecca Berry is a Scotland-based Web Designer &amp; Developer and Junior Web Designer at Creo Design, building responsive and accessible websites." />
     <link rel="canonical" href="https://rebeccaberry-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rebecca Berry" />
-    <meta property="og:title" content="Rebecca Berry | Web Developer Portfolio" />
-    <meta property="og:description" content="Rebecca Berry is a front-end developer building accessible, responsive websites. Explore her projects, technical skills and CV." />
+    <meta property="og:title" content="Rebecca Berry | Web Designer &amp; Developer" />
+    <meta property="og:description" content="Rebecca Berry is a Scotland-based Web Designer &amp; Developer and Junior Web Designer at Creo Design, building responsive and accessible websites." />
     <meta property="og:url" content="https://rebeccaberry-portfolio.vercel.app/" />
     <meta property="og:image" content="https://rebeccaberry-portfolio.vercel.app/images/brand/rb-social-share-1200x630.png" />
     <meta property="og:image:width" content="1200" />
@@ -97,13 +97,12 @@
     <main id="main-content" tabindex="-1">
       <section id="home" class="hero">
         <div class="hero-content">
-          <h1>
-            Modern websites. <span>Clean code.</span> Thoughtful design.
-          </h1>
+          <h1>More than just code.</h1>
 
           <p class="hero-lead">
-            Front-End Developer building accessible, responsive digital
-            experiences.
+            I’m Rebecca, a Web Designer &amp; Developer based in Scotland.
+            I’m a Junior Web Designer at Creo Design, part of The Solutions
+            on Demand Group, and a BSc Digital Development graduate.
           </p>
 
           <div class="hero-cta">
@@ -228,28 +227,26 @@
               <div class="education-item">
                 <h4>HNC Web Development &amp; Design</h4>
                 <p class="institution">New College Lanarkshire</p>
-                <p class="date">2023 - 2024</p>
+                <p class="date">2023–2024</p>
                 <p class="description">
-                  Focus on web development and user interface design. Graduated
-                  with an A.
+                  Grade A. Focused on web development and user interface design.
                 </p>
               </div>
 
               <div class="education-item">
                 <h4>HND Web Development &amp; Design</h4>
                 <p class="institution">New College Lanarkshire</p>
-                <p class="date">2024 - 2025</p>
+                <p class="date">2024–2025</p>
                 <p class="description">
-                  Focus on web development and user interface design. Graduated
-                  with an A.
+                  Grade A. Focused on web development and user interface design.
                 </p>
               </div>
 
               <div class="education-item">
                 <h4>BSc Digital Development</h4>
                 <p class="institution">University of the West of Scotland</p>
-                <p class="date">2025 - 2026</p>
-                <p class="description">Awaiting Results</p>
+                <p class="date">2025–2026</p>
+                <p class="description">Graduated November 2026</p>
               </div>
             </div>
           </div>
@@ -446,26 +443,26 @@
             </div>
 
             <div class="project-card is-in-development" role="listitem"
-              data-full-description="A private pregnancy and baby-sharing platform for sharing milestones, countdowns, photo memories and fun baby games through invite-only access."
+              data-full-description="The BabyGraph is a private, newspaper-inspired pregnancy and baby-sharing app. It brings loved ones together in an invite-only space to celebrate milestones, share memories and keep up with family news. The app is in development."
             >
               <div class="project-image babygram-image">
                 <img
                   src="images/babygram-preview.png"
-                  alt="Blurred preview of Babygram app"
+                  alt="Blurred early concept preview for The BabyGraph"
                 />
 
                 <div class="babygram-badge">
                   <span>COMING SOON</span>
-                  <strong>Something new will be popping soon </strong>
+                  <strong>Little news. Big love.</strong>
                 </div>
               </div>
 
               <div class="project-info">
-                <h3>Babygram</h3>
+                <h3>The BabyGraph</h3>
                 <p>
-                  An invite-only space to share pregnancy and baby news with
-                  loved ones. It brings milestones, countdowns, photos and
-                  games together in one private place for families.
+                  A private, newspaper-inspired pregnancy and baby-sharing app
+                  for celebrating milestones, sharing memories and bringing
+                  loved ones together through an invite-only digital space.
                 </p>
                 <ul class="project-tags" aria-label="Project categories">
                   <li class="project-category">Private sharing</li>
@@ -476,7 +473,8 @@
                   class="project-link babygram-open"
                   type="button"
                   aria-haspopup="dialog"
-                  aria-controls="babygramModal"
+                  aria-controls="babyGraphPreview"
+                  aria-label="In development: Preview The BabyGraph"
                   data-project-dialog
                 >
                   In Development →
@@ -544,21 +542,15 @@
       </dialog>
 
 
-      <dialog id="babygramModal" class="image-modal" aria-label="Babygram preview">
-        <button
-          class="close-modal"
-          type="button"
-          aria-label="Close Babygram preview"
-          autofocus
-        >
-          &times;
-        </button>
-
-        <img
-          class="modal-image"
-          src="images/babygram-full-preview.png"
-          alt="Babygram full preview"
-        />
+      <dialog id="babyGraphPreview" class="modal" aria-labelledby="babyGraphTitle">
+        <div class="modal-content">
+          <button class="close-btn" type="button" aria-label="Close The BabyGraph preview" autofocus>
+            &times;
+          </button>
+          <h2 id="babyGraphTitle">The BabyGraph</h2>
+          <p><strong>Little news. Big love.</strong></p>
+          <p>Coming soon. The app is in development and hasn’t launched publicly.</p>
+        </div>
       </dialog>
     </main>
 
